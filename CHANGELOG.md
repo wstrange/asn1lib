@@ -1,4 +1,11 @@
 # Changelog
+
+### 1.6.10
+
+- Fix #84. Re-encode an ASN1Set after add
+- Fix #83. Parsing of UTCTime with two digit years 50-99 to be 1950-1999 instead of 2050-2099.
+- Fix #82. Encode BMPString as UTF-16, not as UTF-8 bytes
+
 ### 1.6.9
 
 - Fix: encode the first OBJECT IDENTIFIER sub-identifier (40 * X + Y) in base 128, so OIDs such as 2.48 and 2.999.3 round-trip; accept 1.39 and a large first arc given as a BigInt.
