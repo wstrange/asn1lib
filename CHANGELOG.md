@@ -1,5 +1,10 @@
 # Changelog
 
+### 1.6.11
+
+- Fix #86. Allow encoding of ASN1Sequence and ASN1Set without a value.
+- Fix #85. Default ASN1TeletextString to the TeletextString tag.
+
 ### 1.6.10
 
 - Fix #84. Re-encode an ASN1Set after add
