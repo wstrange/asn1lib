@@ -34,7 +34,7 @@ class ASN1Private extends ASN1Object {
 // custom ASN1 object that delegates the interpretation to the
 // consumer.
 class ASN1ContextSpecific extends ASN1Object {
-  ASN1ContextSpecific({super.tag = PRIVATE_CLASS});
+  ASN1ContextSpecific({super.tag = CONTEXT_SPECIFIC_CLASS});
 
   ASN1ContextSpecific.fromBytes(super.bytes) : super.fromBytes() {
     // check that this really is an Private type
