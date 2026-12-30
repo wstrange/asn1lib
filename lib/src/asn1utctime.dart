@@ -33,7 +33,8 @@ class ASN1UtcTime extends ASN1Object {
       throw ASN1Exception('Invalid ASN.1 encoding: UTCTime value is too short');
     }
     var y2 = int.parse(stringValue.substring(0, 2));
-    if (y2 > 75) {
+    // RFC 5280: 50-99 are 1950-1999, 00-49 are 2000-2049
+    if (y2 >= 50) {
       stringValue = '19$stringValue';
     } else {
       stringValue = '20$stringValue';
