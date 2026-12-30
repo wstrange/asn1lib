@@ -139,7 +139,7 @@ class ASN1Object {
   /// Length of the encoded value bytes. This does not include the length of
   /// the tag or length fields. See [totalEncodedByteLength].
   ///
-  late int _valueByteLength;
+  int _valueByteLength = 0;
 
   ///
   /// The index where the value bytes start. This is the position after the tag + length bytes.
