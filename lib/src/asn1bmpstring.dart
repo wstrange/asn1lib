@@ -32,12 +32,13 @@ class ASN1BMPString extends ASN1Object {
       mergedOctets.add((hi << 8) | lo);
     }
 
-    stringValue = utf8.decode(mergedOctets);
+    stringValue = String.fromCharCodes(mergedOctets);
   }
 
   @override
   Uint8List _encode() {
-    var octets = utf8.encode(stringValue);
+    // BMPString is two bytes per character, which is what codeUnits are
+    var octets = stringValue.codeUnits;
     var doubleOctets = <int>[];
 
     for (var i = 0; i < octets.length; i++) {
