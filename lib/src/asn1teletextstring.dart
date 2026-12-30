@@ -12,7 +12,7 @@ class ASN1TeletextString extends ASN1Object {
   ///
   /// Optionally override the tag
   ///
-  ASN1TeletextString(this.stringValue, {super.tag = UTF8_STRING_TYPE});
+  ASN1TeletextString(this.stringValue, {super.tag = TELETEXT_STRING});
 
   ///
   /// Create an [ASN1TeletextString] from an encoded list of bytes
