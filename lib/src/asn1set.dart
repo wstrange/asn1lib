@@ -25,6 +25,7 @@ class ASN1Set extends ASN1Object {
   ///
   void add(ASN1Object o) {
     elements.add(o);
+    _encodedBytes = null; // as in ASN1Sequence, see #73
   }
 
   @override
