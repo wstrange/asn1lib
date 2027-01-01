@@ -13,7 +13,8 @@ class ASN1Parser {
 
   /// Create a new parser for the stream of [_bytes]
   /// if [relaxedParsing] is true, dont throw an exception if we encounter
-  /// unknown ASN1 objects. Just encode them as an ASN1Object.
+  /// unknown ASN1 objects. Just encode them as an ASN1Object. This also applies
+  /// to the objects inside a sequence or a set.
   ASN1Parser(this._bytes, {bool relaxedParsing = false, int depth = 0})
       : _relaxedParsing = relaxedParsing,
         _depth = depth;
@@ -77,7 +78,8 @@ class ASN1Parser {
       case APPLICATION_CLASS:
         // LDAP tags are APPLICATION specific. Need to parse sequences
         if (isConstructed(tag)) {
-          obj = ASN1Sequence.fromBytes(subBytes, depth: _depth + 1);
+          obj = ASN1Sequence.fromBytes(subBytes,
+              depth: _depth + 1, relaxedParsing: _relaxedParsing);
           break;
         }
         obj = ASN1Application.fromBytes(subBytes);
@@ -100,7 +102,8 @@ class ASN1Parser {
     //print("Primitive tag=${hex(tag)}");
     switch (tag) {
       case CONSTRUCTED_SEQUENCE_TYPE: // sequence
-        return ASN1Sequence.fromBytes(b, depth: _depth + 1);
+        return ASN1Sequence.fromBytes(b,
+            depth: _depth + 1, relaxedParsing: _relaxedParsing);
 
       case OCTET_STRING_TYPE:
         return ASN1OctetString.fromBytes(b);
@@ -116,7 +119,8 @@ class ASN1Parser {
         return ASN1Integer.fromBytes(b);
 
       case CONSTRUCTED_SET_TYPE:
-        return ASN1Set.fromBytes(b, depth: _depth + 1);
+        return ASN1Set.fromBytes(b,
+            depth: _depth + 1, relaxedParsing: _relaxedParsing);
 
       case BOOLEAN_TYPE:
         return ASN1Boolean.fromBytes(b);

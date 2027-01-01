@@ -11,11 +11,14 @@ class ASN1Set extends ASN1Object {
   ///
   /// Note that bytes could be longer than the actual sequence - in which case we would ignore any remaining bytes
   ///
-  ASN1Set.fromBytes(super.bytes, {int depth = 0}) : super.fromBytes() {
+  /// See [ASN1Parser] for [relaxedParsing].
+  ///
+  ASN1Set.fromBytes(super.bytes, {int depth = 0, bool relaxedParsing = false})
+      : super.fromBytes() {
     if (!isSet(tag)) {
       throw ASN1Exception('The tag $tag does not look like a set type');
     }
-    _decodeSet(depth);
+    _decodeSet(depth, relaxedParsing);
   }
 
   ASN1Set({super.tag = CONSTRUCTED_SET_TYPE});
@@ -55,14 +58,15 @@ class ASN1Set extends ASN1Object {
     return l;
   }
 
-  void _decodeSet(int depth) {
+  void _decodeSet(int depth, bool relaxedParsing) {
     /*
       var l = ASN1Length.decodeLength(encodedBytes);
       this.valueStartPosition = l.valueStartPosition;
       this.valueByteLength = l.length;
       // now we know our value - but we need to scan for further embedded elements...
        */
-    var parser = ASN1Parser(valueBytes(), depth: depth);
+    var parser =
+        ASN1Parser(valueBytes(), relaxedParsing: relaxedParsing, depth: depth);
 
     while (parser.hasNext()) {
       elements.add(parser.nextObject());
