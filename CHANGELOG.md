@@ -1,5 +1,9 @@
 # Changelog
 
+### 1.6.12
+
+- Fix #87. Keep relaxedParsing inside an ASN1Sequence or ASN1Set.
+
 ### 1.6.11
 
 - Fix #86. Allow encoding of ASN1Sequence and ASN1Set without a value.
